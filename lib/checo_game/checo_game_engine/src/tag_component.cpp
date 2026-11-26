@@ -30,7 +30,7 @@ namespace checo::game
 void TagComponent::addTag(std::string_view tag)
 {
     const uint64_t tagHash = std::hash<std::string_view>{}(tag);
-    m_TagHashes.insert(tagHash);
+    ++m_TagHashes[tagHash];
 }
 
 bool TagComponent::hasTag(std::string_view tag) const
@@ -42,7 +42,12 @@ bool TagComponent::hasTag(std::string_view tag) const
 void TagComponent::removeTag(std::string_view tag)
 {
     const uint64_t tagHash = std::hash<std::string_view>{}(tag);
-    m_TagHashes.erase(tagHash);
+    auto it = m_TagHashes.find(tagHash);
+    if (it != m_TagHashes.end()) {
+        if (--it->second <= 0) {
+            m_TagHashes.erase(it);
+        }
+    }
 }
 
 void TagComponent::clearTags()

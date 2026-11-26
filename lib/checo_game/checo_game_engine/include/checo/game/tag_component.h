@@ -28,7 +28,7 @@
 
 #include <cstdint>
 #include <string_view>
-#include <unordered_set>
+#include <unordered_map>
 
 namespace checo::game
 {
@@ -50,7 +50,7 @@ class TagComponent : public ActorComponent
     void clearTags();
 
   private:
-    std::unordered_set<uint64_t> m_TagHashes{};
+    std::unordered_map<uint64_t, int> m_TagHashes{};
 };
 
 } // namespace checo::game

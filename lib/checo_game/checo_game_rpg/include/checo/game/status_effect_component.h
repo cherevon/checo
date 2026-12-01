@@ -27,47 +27,58 @@
 #include "checo/game/actor.h"
 #include "checo/game/actor_component.h"
 #include "checo/game/entity.h"
-#include "checo/game/status_effect.h"
+#include "checo/game/status_effect_instance.h"
+#include "checo/hash.h"
 
-#include <cstdint>
-#include <memory>
 #include <span>
 #include <vector>
 
 namespace checo::game
 {
 
+struct StatusEffectDefinition;
+class StatusEffectRegistry;
+
 class StatusEffectComponent : public ActorComponent
 {
   public:
-    static uint64_t getUniqueTypeId() { return 1792537580; }
+    static constexpr checo::HashType getUniqueTypeId() { return checo::hash("StatusEffectComponent"); }
 
   public:
-    explicit StatusEffectComponent(Actor &actor);
+    explicit StatusEffectComponent(Actor &actor, StatusEffectRegistry *effectRegistry = nullptr);
     ~StatusEffectComponent() override = default;
 
   public:
     std::span<const StatusEffectInstance> getEffects() const;
 
-    void addEffect(const StatusEffectInstance &effectInstance);
-
-    void removeEffect(EntityId instanceId);
-    void removeEffectsByDefinitionId(EntityId definitionId);
-    void removeEffectsBySourceId(EntityId sourceId, EntityType sourceType);
+    const StatusEffectInstance *findEffect(EntityId instanceId) const;
 
     bool hasEffect(EntityId instanceId) const;
     bool hasEffectByDefinitionId(EntityId definitionId) const;
     bool hasEffectBySourceId(EntityId sourceId, EntityType sourceType) const;
 
+    EntityId addEffect(EntityId definitionId, EntityId sourceId, EntityType sourceType);
+    EntityId addEffect(const StatusEffectDefinition &definition, EntityId sourceId, EntityType sourceType);
+
+    void removeEffect(EntityId instanceId);
+    void removeEffectsByDefinitionId(EntityId definitionId);
+    void removeEffectsBySourceId(EntityId sourceId, EntityType sourceType);
+
     void clearEffects();
 
   private:
+    void removeEffect(const StatusEffectInstance &effect);
+
+  private:
     Actor &m_Actor;
+    StatusEffectRegistry *m_EffectRegistry{nullptr};
+    EntityId m_NextInstanceId{ENTITY_ID_INVALID};
     std::vector<StatusEffectInstance> m_Effects{};
 };
 
-inline StatusEffectComponent::StatusEffectComponent(Actor &actor)
-    : m_Actor(actor)
+inline StatusEffectComponent::StatusEffectComponent(Actor &actor, StatusEffectRegistry *effectRegistry)
+    : m_Actor(actor),
+      m_EffectRegistry(effectRegistry)
 {
 }
 

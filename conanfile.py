@@ -14,6 +14,9 @@ class ChecoRepo(ConanFile):
         self.requires("gtest/1.17.0")
         self.requires("qt/6.12.0")
 
+    def build_requirements(self):
+        self.tool_requires("qt/6.12.0")
+
     def layout(self):
         cmake_layout(self)
 

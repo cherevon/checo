@@ -22,48 +22,22 @@
  * SOFTWARE.
  */
 
-#pragma once
+#include "checo/game/status_effect_registry.h"
 
-#include "checo/game/actor.h"
-#include "checo/game/entity.h"
-
-#include <functional>
+#include <algorithm>
 
 namespace checo::game
 {
 
-struct AbilityInstance;
-
-class Ability
+const StatusEffectDefinition *StatusEffectRegistry::findEffect(EntityId definitionId) const
 {
-  public:
-    Ability() noexcept = default;
-    virtual ~Ability() = default;
+    auto it = std::ranges::find(m_Effects, definitionId, &StatusEffectDefinition::m_Id);
+    return it != m_Effects.end() ? &*it : nullptr;
+}
 
-  public:
-    Ability(const Ability &other) = delete;
-    Ability &operator=(const Ability &other) = delete;
-
-    Ability(Ability &&other) = delete;
-    Ability &operator=(Ability &&other) = delete;
-
-  public:
-    virtual AbilityInstance createInstance(EntityId definitionId) = 0;
-
-    virtual void cast(Actor &source, Actor &target, AbilityInstance &instance) = 0;
-};
-
-struct AbilityInstance
+void StatusEffectRegistry::removeEffect(EntityId definitionId)
 {
-  public:
-    std::reference_wrapper<Ability> m_Ability;
-
-    EntityId m_InstanceId{ENTITY_ID_INVALID};
-    EntityId m_DefinitionId{ENTITY_ID_INVALID};
-    EntityId m_SourceId{ENTITY_ID_INVALID};
-    EntityType m_SourceType{ENTITY_TYPE_NONE};
-
-    void *m_UserData{nullptr};
-};
+    std::erase_if(m_Effects, [&](const auto &effect) { return effect.m_Id == definitionId; });
+}
 
 } // namespace checo::game

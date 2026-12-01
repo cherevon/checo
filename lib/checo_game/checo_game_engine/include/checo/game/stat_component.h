@@ -26,7 +26,7 @@
 
 #include "checo/game/actor_component.h"
 #include "checo/game/entity.h"
-#include "checo/game/stat_definition.h"
+#include "checo/hash.h"
 
 #include <flat_map>
 #include <span>
@@ -39,8 +39,8 @@ struct StatModifier
 {
     enum Operation : uint8_t {
         kFlatAdd = 0,
-        kPercentAdd,
-        kPercentMult,
+        kPercentAdd,  // for example, 0.2f for +20%
+        kPercentMult, // for example, 1.5f for x1.5
     };
 
     EntityId m_SourceId{ENTITY_ID_INVALID};
@@ -52,7 +52,7 @@ struct StatModifier
 class StatComponent : public ActorComponent
 {
   public:
-    static uint64_t getUniqueTypeId() { return 1792354019; }
+    static constexpr checo::HashType getUniqueTypeId() { return checo::hash("StatComponent"); }
 
   public:
     StatComponent() = default;
@@ -62,18 +62,23 @@ class StatComponent : public ActorComponent
     void addStat(EntityId statId, float baseValue = 0.0f);
     void removeStat(EntityId statId);
 
-    float getStatValue(EntityId statId) const;
+    float getCurrentStatValue(EntityId statId) const;
+    float getMaxStatValue(EntityId statId) const;
     float getBaseStatValue(EntityId statId) const;
     void setBaseStatValue(EntityId statId, float newBase);
 
+    void applyInstantChange(EntityId statId, float delta, StatModifier::Operation operation);
+
     std::span<const StatModifier> getModifiers(EntityId statId) const;
     void addModifier(EntityId statId, const StatModifier &modifier);
+    void addModifier(EntityId statId, const StatModifier &modifier, EntityId sourceId, EntityType sourceType);
     void removeModifiersBySourceId(EntityId sourceId, EntityType sourceType);
 
   private:
     struct Stat
     {
         float m_BaseValue{0.0f};
+        float m_ComputedMax{0.0f};
         float m_CurrentValue{0.0f};
         std::vector<StatModifier> m_Modifiers{};
     };

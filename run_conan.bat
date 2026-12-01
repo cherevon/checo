@@ -1,2 +1,2 @@
-conan install . -pr=x64-debug --build=missing
-conan install . -pr=x64-release --build=missing
+conan install . -pr:h=windows-x64 -pr:b=windows-x64 -s:h build_type=Debug -s:h compiler.runtime_type=Debug --build=missing
+conan install . -pr:h=windows-x64 -pr:b=windows-x64 -s:h build_type=Release -s:h compiler.runtime_type=Release --build=missing

@@ -25,6 +25,7 @@
 #pragma once
 
 #include "checo/game/actor_component.h"
+#include "checo/hash.h"
 
 #include <cstdint>
 #include <string_view>
@@ -36,21 +37,23 @@ namespace checo::game
 class TagComponent : public ActorComponent
 {
   public:
-    static uint64_t getUniqueTypeId() { return 1792352111; }
+    static constexpr checo::HashType getUniqueTypeId() { return checo::hash("TagComponent"); }
 
   public:
     TagComponent() = default;
     ~TagComponent() override = default;
 
   public:
-    void addTag(std::string_view tag);
+    checo::HashType addTag(std::string_view tag);
     bool hasTag(std::string_view tag) const;
 
     void removeTag(std::string_view tag);
+    void removeTag(checo::HashType tagHash);
+
     void clearTags();
 
   private:
-    std::unordered_map<uint64_t, int> m_TagHashes{};
+    std::unordered_map<checo::HashType, int> m_TagHashes{};
 };
 
 } // namespace checo::game

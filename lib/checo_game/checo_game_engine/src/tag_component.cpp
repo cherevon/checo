@@ -27,21 +27,26 @@
 namespace checo::game
 {
 
-void TagComponent::addTag(std::string_view tag)
+checo::HashType TagComponent::addTag(std::string_view tag)
 {
-    const uint64_t tagHash = std::hash<std::string_view>{}(tag);
+    const checo::HashType tagHash = std::hash<std::string_view>{}(tag);
     ++m_TagHashes[tagHash];
+    return tagHash;
 }
 
 bool TagComponent::hasTag(std::string_view tag) const
 {
-    const uint64_t tagHash = std::hash<std::string_view>{}(tag);
+    const checo::HashType tagHash = std::hash<std::string_view>{}(tag);
     return m_TagHashes.find(tagHash) != m_TagHashes.end();
 }
 
 void TagComponent::removeTag(std::string_view tag)
 {
-    const uint64_t tagHash = std::hash<std::string_view>{}(tag);
+    removeTag(std::hash<std::string_view>{}(tag));
+}
+
+void TagComponent::removeTag(checo::HashType tagHash)
+{
     auto it = m_TagHashes.find(tagHash);
     if (it != m_TagHashes.end()) {
         if (--it->second <= 0) {

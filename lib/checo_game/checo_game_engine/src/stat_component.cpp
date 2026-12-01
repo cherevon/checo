@@ -46,13 +46,22 @@ void StatComponent::removeStat(EntityId statId)
     m_Stats.erase(statId);
 }
 
-float StatComponent::getStatValue(EntityId statId) const
+float StatComponent::getCurrentStatValue(EntityId statId) const
 {
     auto statIter = m_Stats.find(statId);
     if (statIter == m_Stats.end()) {
         return 0.0f;
     }
     return statIter->second.m_CurrentValue;
+}
+
+float StatComponent::getMaxStatValue(EntityId statId) const
+{
+    auto statIter = m_Stats.find(statId);
+    if (statIter == m_Stats.end()) {
+        return 0.0f;
+    }
+    return statIter->second.m_ComputedMax;
 }
 
 float StatComponent::getBaseStatValue(EntityId statId) const
@@ -76,6 +85,31 @@ void StatComponent::setBaseStatValue(EntityId statId, float newBase)
     calculateStat(statIter->second);
 }
 
+void StatComponent::applyInstantChange(EntityId statId, float delta, StatModifier::Operation operation)
+{
+    auto statIter = m_Stats.find(statId);
+    if (statIter == m_Stats.end()) {
+        return;
+    }
+
+    switch (operation) {
+    case StatModifier::kFlatAdd:
+        statIter->second.m_CurrentValue += delta;
+        break;
+    case StatModifier::kPercentAdd:
+        statIter->second.m_CurrentValue += statIter->second.m_CurrentValue * delta;
+        break;
+    case StatModifier::kPercentMult:
+        statIter->second.m_CurrentValue *= delta;
+        break;
+    default:
+        // Unknown operation, ignore
+        break;
+    }
+
+    statIter->second.m_CurrentValue = std::clamp(statIter->second.m_CurrentValue, 0.0f, statIter->second.m_ComputedMax);
+}
+
 std::span<const StatModifier> StatComponent::getModifiers(EntityId statId) const
 {
     const auto statIter = m_Stats.find(statId);
@@ -94,6 +128,19 @@ void StatComponent::addModifier(EntityId statId, const StatModifier &modifier)
     }
 
     statIter->second.m_Modifiers.push_back(modifier);
+    calculateStat(statIter->second);
+}
+
+void StatComponent::addModifier(EntityId statId, const StatModifier &modifier, EntityId sourceId, EntityType sourceType)
+{
+    auto statIter = m_Stats.find(statId);
+    if (statIter == m_Stats.end()) {
+        return;
+    }
+
+    auto &newModifier = statIter->second.m_Modifiers.emplace_back(modifier);
+    newModifier.m_SourceId = sourceId;
+    newModifier.m_SourceType = sourceType;
     calculateStat(statIter->second);
 }
 
@@ -119,16 +166,20 @@ void StatComponent::calculateStat(Stat &stat)
         case StatModifier::kFlatAdd:
             flatAdd += mod.m_Value;
             break;
-        case StatModifier::kPercentAdd: // for example, 0.2f for +20%
+        case StatModifier::kPercentAdd:
             percentAdd += mod.m_Value;
             break;
-        case StatModifier::kPercentMult: // for example, 1.5f for x1.5
+        case StatModifier::kPercentMult:
             percentMult *= mod.m_Value;
+            break;
+        default:
+            // Unknown operation, ignore
             break;
         }
     }
 
-    stat.m_CurrentValue = (stat.m_BaseValue + flatAdd) * (1.0f + percentAdd) * percentMult;
+    stat.m_ComputedMax = (stat.m_BaseValue + flatAdd) * (1.0f + percentAdd) * percentMult;
+    stat.m_CurrentValue = std::clamp(stat.m_CurrentValue, 0.0f, stat.m_ComputedMax);
 }
 
 } // namespace checo::game

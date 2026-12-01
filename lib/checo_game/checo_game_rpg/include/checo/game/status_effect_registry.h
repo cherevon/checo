@@ -25,22 +25,48 @@
 #pragma once
 
 #include "checo/game/entity.h"
+#include "checo/game/status_effect_definition.h"
 
-#include <string>
+#include <span>
+#include <vector>
 
 namespace checo::game
 {
 
-struct AbilityDefinition
+class StatusEffectRegistry
 {
-    // Identity
-    EntityId m_Id{};
-    std::string m_Name{};
+  public:
+    StatusEffectRegistry() = default;
+    ~StatusEffectRegistry() = default;
 
-    // UI
-    std::string m_DisplayName{};
-    std::string m_Description{};
-    std::string m_Icon{};
+  public:
+    std::span<const StatusEffectDefinition> getEffects() const;
+
+    const StatusEffectDefinition *findEffect(EntityId definitionId) const;
+
+    void addEffect(const StatusEffectDefinition &definition);
+
+    void removeEffect(EntityId definitionId);
+
+    void clearEffects();
+
+  private:
+    std::vector<StatusEffectDefinition> m_Effects{};
 };
+
+inline std::span<const StatusEffectDefinition> StatusEffectRegistry::getEffects() const
+{
+    return m_Effects;
+}
+
+inline void StatusEffectRegistry::addEffect(const StatusEffectDefinition &definition)
+{
+    m_Effects.push_back(definition);
+}
+
+inline void StatusEffectRegistry::clearEffects()
+{
+    m_Effects.clear();
+}
 
 } // namespace checo::game

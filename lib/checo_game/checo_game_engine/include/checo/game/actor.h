@@ -26,8 +26,8 @@
 
 #include "checo/game/actor_component.h"
 #include "checo/game/entity.h"
+#include "checo/hash.h"
 
-#include <cstdint>
 #include <memory>
 #include <unordered_map>
 
@@ -60,7 +60,7 @@ class Actor
 
   private:
     EntityId m_Id{};
-    std::unordered_map<uint64_t, std::unique_ptr<ActorComponent>> m_Components{};
+    std::unordered_map<checo::HashType, std::unique_ptr<ActorComponent>> m_Components{};
 };
 
 inline Actor::Actor(const EntityId id)

@@ -25,9 +25,12 @@
 #pragma once
 
 #include "checo/game/entity.h"
+#include "checo/game/stat_component.h"
 
 #include <cstdint>
+#include <flat_map>
 #include <string>
+#include <vector>
 
 namespace checo::game
 {
@@ -46,6 +49,10 @@ struct StatusEffectDefinition
     std::string m_DisplayName{};
     std::string m_Description{};
     std::string m_Icon{};
+
+    // Mechanics
+    std::flat_map<EntityId, StatModifier> m_StatModifiers{};
+    std::vector<std::string> m_Tags{};
 };
 
 } // namespace checo::game

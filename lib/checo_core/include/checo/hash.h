@@ -24,47 +24,23 @@
 
 #pragma once
 
-#include "checo/game/actor.h"
-#include "checo/game/entity.h"
+#include <cstdint>
+#include <string_view>
 
-#include <functional>
-
-namespace checo::game
+namespace checo
 {
 
-struct StatusEffectInstance;
+using HashType = uint64_t;
 
-class StatusEffect
+// Compile-time FNV-1a hash function for string literals
+constexpr HashType hash(std::string_view str)
 {
-  public:
-    StatusEffect() noexcept = default;
-    virtual ~StatusEffect() = default;
+    HashType hash = 14695981039346656037ull;
+    for (char c : str) {
+        hash ^= static_cast<HashType>(c);
+        hash *= 1099511628211ull;
+    }
+    return hash;
+}
 
-  public:
-    StatusEffect(const StatusEffect &other) = delete;
-    StatusEffect &operator=(const StatusEffect &other) = delete;
-
-    StatusEffect(StatusEffect &&other) = delete;
-    StatusEffect &operator=(StatusEffect &&other) = delete;
-
-  public:
-    virtual StatusEffectInstance createInstance(EntityId definitionId) = 0;
-
-    virtual void apply(Actor &target, StatusEffectInstance &instance) = 0;
-    virtual void remove(Actor &target, StatusEffectInstance &instance) = 0;
-};
-
-struct StatusEffectInstance
-{
-  public:
-    std::reference_wrapper<StatusEffect> m_Effect;
-
-    EntityId m_InstanceId{ENTITY_ID_INVALID};
-    EntityId m_DefinitionId{ENTITY_ID_INVALID};
-    EntityId m_SourceId{ENTITY_ID_INVALID};
-    EntityType m_SourceType{ENTITY_TYPE_NONE};
-
-    void *m_UserData{nullptr};
-};
-
-} // namespace checo::game
+} // namespace checo

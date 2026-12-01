@@ -24,6 +24,8 @@
 
 #pragma once
 
+#include "checo/hash.h"
+
 #include <concepts>
 #include <cstdint>
 
@@ -47,7 +49,7 @@ class ActorComponent
 template <typename T>
 concept ActorComponentType = requires(const T &) {
     std::derived_from<T, ActorComponent>;
-    { T::getUniqueTypeId() } -> std::convertible_to<uint64_t>; // Use UTC time in seconds as the unique type ID
+    { T::getUniqueTypeId() } -> std::convertible_to<checo::HashType>;
 };
 
 } // namespace checo::game

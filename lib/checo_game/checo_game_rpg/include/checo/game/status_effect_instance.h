@@ -24,54 +24,27 @@
 
 #pragma once
 
-#include "checo/game/ability.h"
-#include "checo/game/actor_component.h"
 #include "checo/game/entity.h"
+#include "checo/hash.h"
 
-#include <cstdint>
-#include <functional>
-#include <span>
+#include <vector>
 
 namespace checo::game
 {
 
-class AbilityComponent : public ActorComponent
+class StatusEffectHandler;
+
+struct StatusEffectInstance
 {
   public:
-    static uint64_t getUniqueTypeId() { return 1794911747; }
+    // Identity and source information for the status effect instance
+    EntityId m_InstanceId{ENTITY_ID_INVALID};
+    EntityId m_DefinitionId{ENTITY_ID_INVALID};
+    EntityId m_SourceId{ENTITY_ID_INVALID};
+    EntityType m_SourceType{ENTITY_TYPE_NONE};
 
-  public:
-    explicit AbilityComponent(Actor &actor);
-    ~AbilityComponent() override = default;
-
-  public:
-    std::span<const AbilityInstance> getAbilities() const;
-
-    void addAbility(const AbilityInstance &abilityInstance);
-
-    void removeAbility(EntityId instanceId);
-    void removeAbilitiesByDefinitionId(EntityId definitionId);
-    void removeAbilitiesBySourceId(EntityId sourceId, EntityType sourceType);
-
-    bool hasAbility(EntityId instanceId) const;
-    bool hasAbilityByDefinitionId(EntityId definitionId) const;
-    bool hasAbilityBySourceId(EntityId sourceId, EntityType sourceType) const;
-
-    void clearAbilities();
-
-  private:
-    Actor &m_Actor;
-    std::vector<AbilityInstance> m_Abilities{};
+    // Tracking of applied modifications (to remove them later if needed)
+    std::vector<checo::HashType> m_TagHashes{};
 };
-
-inline AbilityComponent::AbilityComponent(Actor &actor)
-    : m_Actor(actor)
-{
-}
-
-inline std::span<const AbilityInstance> AbilityComponent::getAbilities() const
-{
-    return m_Abilities;
-}
 
 } // namespace checo::game

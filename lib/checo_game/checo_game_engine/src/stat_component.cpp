@@ -27,6 +27,10 @@
 namespace checo::game
 {
 
+StatComponent::StatComponent() = default;
+
+StatComponent::~StatComponent() = default;
+
 void StatComponent::addStat(EntityId statId, float baseValue)
 {
     auto statIter = m_Stats.find(statId);

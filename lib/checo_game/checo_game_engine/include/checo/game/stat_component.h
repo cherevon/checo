@@ -55,8 +55,8 @@ class StatComponent : public ActorComponent
     static constexpr checo::HashType getUniqueTypeId() { return checo::hash("StatComponent"); }
 
   public:
-    StatComponent() = default;
-    ~StatComponent() override = default;
+    StatComponent();
+    ~StatComponent() override;
 
   public:
     void addStat(EntityId statId, float baseValue = 0.0f);

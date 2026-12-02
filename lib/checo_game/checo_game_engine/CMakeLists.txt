@@ -4,6 +4,7 @@ project("checo_game_engine" LANGUAGES CXX)
 
 # Project target
 add_library(${PROJECT_NAME}
+    "src/actor.cpp"
 	"src/tag_component.cpp"
     "src/stat_component.cpp"
 )

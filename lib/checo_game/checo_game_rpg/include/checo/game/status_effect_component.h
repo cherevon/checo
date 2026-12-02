@@ -46,7 +46,7 @@ class StatusEffectComponent : public ActorComponent
 
   public:
     explicit StatusEffectComponent(Actor &actor, StatusEffectRegistry *effectRegistry = nullptr);
-    ~StatusEffectComponent() override = default;
+    ~StatusEffectComponent() override;
 
   public:
     std::span<const StatusEffectInstance> getEffects() const;
@@ -75,12 +75,6 @@ class StatusEffectComponent : public ActorComponent
     EntityId m_NextInstanceId{ENTITY_ID_INVALID};
     std::vector<StatusEffectInstance> m_Effects{};
 };
-
-inline StatusEffectComponent::StatusEffectComponent(Actor &actor, StatusEffectRegistry *effectRegistry)
-    : m_Actor(actor),
-      m_EffectRegistry(effectRegistry)
-{
-}
 
 inline std::span<const StatusEffectInstance> StatusEffectComponent::getEffects() const
 {

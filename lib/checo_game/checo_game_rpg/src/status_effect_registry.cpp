@@ -29,6 +29,10 @@
 namespace checo::game
 {
 
+StatusEffectRegistry::StatusEffectRegistry() = default;
+
+StatusEffectRegistry::~StatusEffectRegistry() = default;
+
 const StatusEffectDefinition *StatusEffectRegistry::findEffect(EntityId definitionId) const
 {
     auto it = std::ranges::find(m_Effects, definitionId, &StatusEffectDefinition::m_Id);

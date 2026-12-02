@@ -36,8 +36,8 @@ namespace checo::game
 class StatusEffectRegistry
 {
   public:
-    StatusEffectRegistry() = default;
-    ~StatusEffectRegistry() = default;
+    StatusEffectRegistry();
+    ~StatusEffectRegistry();
 
   public:
     std::span<const StatusEffectDefinition> getEffects() const;

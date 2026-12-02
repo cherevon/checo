@@ -38,7 +38,7 @@ class Actor
 {
   public:
     explicit Actor(const EntityId id);
-    virtual ~Actor() = default;
+    virtual ~Actor();
 
   public:
     Actor(const Actor &) = delete;
@@ -62,11 +62,6 @@ class Actor
     EntityId m_Id{};
     std::unordered_map<checo::HashType, std::unique_ptr<ActorComponent>> m_Components{};
 };
-
-inline Actor::Actor(const EntityId id)
-    : m_Id{id}
-{
-}
 
 template <ActorComponentType T>
 T *Actor::getComponent()

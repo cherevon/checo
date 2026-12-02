@@ -27,6 +27,10 @@
 namespace checo::game
 {
 
+TagComponent::TagComponent() = default;
+
+TagComponent::~TagComponent() = default;
+
 checo::HashType TagComponent::addTag(std::string_view tag)
 {
     const checo::HashType tagHash = std::hash<std::string_view>{}(tag);

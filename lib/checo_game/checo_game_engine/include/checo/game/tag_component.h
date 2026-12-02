@@ -40,8 +40,8 @@ class TagComponent : public ActorComponent
     static constexpr checo::HashType getUniqueTypeId() { return checo::hash("TagComponent"); }
 
   public:
-    TagComponent() = default;
-    ~TagComponent() override = default;
+    TagComponent();
+    ~TagComponent() override;
 
   public:
     checo::HashType addTag(std::string_view tag);

@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/overlay_dialog.h"
-#include "checo_qt_dialogs_export.h"
 
 namespace Ui
 {
@@ -36,7 +35,7 @@ namespace checo::qt
 {
 
 /// This dialog allows the user to edit key sequence
-class CHECO_QT_DIALOGS_EXPORT KeySequenceEditDialog : public OverlayDialog
+class KeySequenceEditDialog : public OverlayDialog
 {
     Q_OBJECT
 

@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/overlay_dialog.h"
-#include "checo_qt_dialogs_export.h"
 
 #include <QSortFilterProxyModel>
 
@@ -38,7 +37,7 @@ namespace checo::qt
 {
 
 /// Dialog to select item in the list model
-class CHECO_QT_DIALOGS_EXPORT SelectListItemDialog : public OverlayDialog
+class SelectListItemDialog : public OverlayDialog
 {
     Q_OBJECT
 

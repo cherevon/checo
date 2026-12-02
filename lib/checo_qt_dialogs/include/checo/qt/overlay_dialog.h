@@ -24,15 +24,13 @@
 
 #pragma once
 
-#include "checo_qt_dialogs_export.h"
-
 #include <QDialog>
 
 namespace checo::qt
 {
 
 /// Widget that implements background darkening
-class CHECO_QT_DIALOGS_EXPORT Overlay : public QWidget
+class Overlay : public QWidget
 {
     Q_OBJECT
 
@@ -47,7 +45,7 @@ class CHECO_QT_DIALOGS_EXPORT Overlay : public QWidget
 };
 
 /// Dialog that displays dark overlay behind it
-class CHECO_QT_DIALOGS_EXPORT OverlayDialog : public QDialog
+class OverlayDialog : public QDialog
 {
     Q_OBJECT
 

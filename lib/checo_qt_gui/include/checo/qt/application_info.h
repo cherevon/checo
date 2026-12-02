@@ -24,8 +24,6 @@
 
 #pragma once
 
-#include "checo_qt_gui_export.h"
-
 #include <QFileInfo>
 #include <QIcon>
 
@@ -36,7 +34,7 @@ namespace checo::qt
 {
 
 /// Information about a single application installed on the PC
-class CHECO_QT_GUI_EXPORT ApplicationInfo
+class ApplicationInfo
 {
   public:
     static std::vector<ApplicationInfo> installedApplications();

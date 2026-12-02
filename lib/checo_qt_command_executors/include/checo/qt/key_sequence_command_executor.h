@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 #include <QKeySequence>
 
@@ -35,7 +34,7 @@ namespace checo::qt
 {
 
 /// Command which executes QKeySequence
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT KeySequenceCommandExecutor : public CommandExecutor
+class KeySequenceCommandExecutor : public CommandExecutor
 {
   public:
     KeySequenceCommandExecutor();

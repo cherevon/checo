@@ -25,13 +25,12 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 namespace checo::qt
 {
 
 /// Toggle window (Alt+Tab) to the next or previous one
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT ToggleWindowCommandExecutor : public CommandExecutor
+class ToggleWindowCommandExecutor : public CommandExecutor
 {
   public:
     enum Direction {

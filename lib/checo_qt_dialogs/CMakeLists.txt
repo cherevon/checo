@@ -4,7 +4,6 @@ project("checo_qt_dialogs" LANGUAGES CXX)
 
 # Dependencies and modules
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
-include(GenerateExportHeader)
 
 # Project target
 qt_wrap_ui(SOURCES_UI
@@ -37,12 +36,8 @@ add_library(checo::qt::dialogs ALIAS ${PROJECT_NAME})
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
 
 # Target includes
-set(GENERATED_INCLUDE_DIR "${PROJECT_BINARY_DIR}/generated_include")
-generate_export_header(${PROJECT_NAME} EXPORT_FILE_NAME "${GENERATED_INCLUDE_DIR}/${PROJECT_NAME}_export.h")
-
 target_include_directories(${PROJECT_NAME}
     PUBLIC
-        $<BUILD_INTERFACE:${GENERATED_INCLUDE_DIR}>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 	PRIVATE
 		$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>

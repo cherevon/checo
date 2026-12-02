@@ -27,7 +27,6 @@
 #include "checo/qt/multi_icon_button.h"
 #include "checo/qt/overlay_dialog.h"
 #include "checo/qt/tile.h"
-#include "checo_qt_dialogs_export.h"
 
 namespace Ui
 {
@@ -38,7 +37,7 @@ namespace checo::qt
 {
 
 /// Dialog to select a new tile
-class CHECO_QT_DIALOGS_EXPORT AddTileDialog : public OverlayDialog
+class AddTileDialog : public OverlayDialog
 {
     Q_OBJECT
 
@@ -48,10 +47,7 @@ class CHECO_QT_DIALOGS_EXPORT AddTileDialog : public OverlayDialog
 
   public:
     /// Get the tile selected in this dialog
-    inline const Tile &selectedTile() const
-    {
-        return mSelectedTile;
-    }
+    inline const Tile &selectedTile() const { return mSelectedTile; }
 
   public:
     QSize sizeHint() const override;

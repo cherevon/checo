@@ -24,8 +24,6 @@
 
 #pragma once
 
-#include "checo_qt_widgets_export.h"
-
 #include <QAbstractButton>
 #include <QTableView>
 
@@ -33,7 +31,7 @@ namespace checo::qt
 {
 
 /// View that represents tiles in the form of a table and allows to drag and drop them
-class CHECO_QT_WIDGETS_EXPORT TileView : public QTableView
+class TileView : public QTableView
 {
     Q_OBJECT
 
@@ -43,10 +41,7 @@ class CHECO_QT_WIDGETS_EXPORT TileView : public QTableView
 
   public:
     /// Check if the user is dragging a tile right now
-    inline bool isDragging() const
-    {
-        return m_IsDragging;
-    }
+    inline bool isDragging() const { return m_IsDragging; }
 
     /// Set custom button to delete tile. This button will be shown when the user hovers a tile and will be hidden when
     /// the user stops hovering it. The button will be automatically positioned on the tile. If the user clicks the

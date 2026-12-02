@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.27)
 project("checo_game_rpg" LANGUAGES CXX)
 
 # Project target
-add_library(${PROJECT_NAME} STATIC
+add_library(${PROJECT_NAME}
     "src/status_effect_component.cpp"
     "src/status_effect_registry.cpp"
 )

@@ -25,13 +25,12 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 namespace checo::qt
 {
 
 /// Command to shut PC down
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT ShutdownCommandExecutor : public CommandExecutor
+class ShutdownCommandExecutor : public CommandExecutor
 {
   public:
     ShutdownCommandExecutor();

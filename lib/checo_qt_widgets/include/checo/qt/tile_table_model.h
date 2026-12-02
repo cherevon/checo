@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/tile.h"
-#include "checo_qt_widgets_export.h"
 
 #include <QAbstractTableModel>
 #include <QTimer>
@@ -34,7 +33,7 @@ namespace checo::qt
 {
 
 /// Model that represents tiles in a table
-class CHECO_QT_WIDGETS_EXPORT TileTableModel : public QAbstractTableModel
+class TileTableModel : public QAbstractTableModel
 {
     Q_OBJECT
 
@@ -44,25 +43,16 @@ class CHECO_QT_WIDGETS_EXPORT TileTableModel : public QAbstractTableModel
 
   public:
     /// Get the total number of tiles
-    inline size_t size() const
-    {
-        return mTiles.size();
-    }
+    inline size_t size() const { return mTiles.size(); }
 
     /// Check if the model has tile at \p index
     bool hasTile(const QModelIndex &index) const;
 
     /// Get tile by its \p index
-    inline const Tile &tile(const QModelIndex &index) const
-    {
-        return mTiles.at(modelIndexToContainerIndex(index));
-    }
+    inline const Tile &tile(const QModelIndex &index) const { return mTiles.at(modelIndexToContainerIndex(index)); }
 
     /// Get tiles provided by this model
-    inline std::vector<Tile> tiles() const
-    {
-        return mTiles;
-    }
+    inline std::vector<Tile> tiles() const { return mTiles; }
 
     /// Add \p newTile to the model
     void addTile(const Tile &newTile);

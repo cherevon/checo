@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/overlay_dialog.h"
-#include "checo_qt_dialogs_export.h"
 
 namespace Ui
 {
@@ -36,7 +35,7 @@ namespace checo::qt
 {
 
 /// This dialog allows the user to edit multiline text
-class CHECO_QT_DIALOGS_EXPORT TextEditDialog : public OverlayDialog
+class TextEditDialog : public OverlayDialog
 {
     Q_OBJECT
 

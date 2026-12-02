@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/application_info.h"
-#include "checo_qt_widgets_export.h"
 
 #include <QFileInfo>
 #include <QIcon>
@@ -34,11 +33,10 @@ namespace checo::qt
 {
 
 /// Information about a single tile displayed in the menu
-struct CHECO_QT_WIDGETS_EXPORT Tile
+struct Tile
 {
     /// Type of the tile
-    enum TileType
-    {
+    enum TileType {
         File,       ///< File on disk
         Directory,  ///< Directory on disk
         Executable, ///< Executable file on disk
@@ -55,19 +53,14 @@ struct CHECO_QT_WIDGETS_EXPORT Tile
     }
 
     /// Check if this tile is pointing to \p anotherFile
-    bool operator==(const QFileInfo &anotherFile) const
-    {
-        return file == anotherFile;
-    }
+    bool operator==(const QFileInfo &anotherFile) const { return file == anotherFile; }
 
     /// Load icon for this tile
     void loadIcon()
     {
         icon = ApplicationInfo::getAssociatedIcon(file, QSize(256, 256));
-        if (icon.isNull())
-        {
-            switch (type)
-            {
+        if (icon.isNull()) {
+            switch (type) {
             case Tile::File:
                 icon = QIcon::fromTheme("file");
                 break;

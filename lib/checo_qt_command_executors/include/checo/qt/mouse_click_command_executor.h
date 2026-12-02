@@ -25,13 +25,12 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 namespace checo::qt
 {
 
 /// Command which executes mouse click event
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT MouseClickCommandExecutor : public CommandExecutor
+class MouseClickCommandExecutor : public CommandExecutor
 {
   public:
     MouseClickCommandExecutor();

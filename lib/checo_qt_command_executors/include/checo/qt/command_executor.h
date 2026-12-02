@@ -24,8 +24,6 @@
 
 #pragma once
 
-#include "checo_qt_command_executors_export.h"
-
 #include <QByteArray>
 #include <QString>
 
@@ -33,7 +31,7 @@ namespace checo::qt
 {
 
 /// Command which performs some operation when execute() is called
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT CommandExecutor
+class CommandExecutor
 {
   public:
     CommandExecutor();

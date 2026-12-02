@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 #include <QByteArray>
 #include <QString>
@@ -34,7 +33,7 @@ namespace checo::qt
 {
 
 /// Command which executes mouse move event
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT MouseMoveCommandExecutor : public CommandExecutor
+class MouseMoveCommandExecutor : public CommandExecutor
 {
   public:
     enum Direction { Left, Right, Up, Down };

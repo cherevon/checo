@@ -25,13 +25,12 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 namespace checo::qt
 {
 
 /// Command which executes a sequence of subcommands when execute() is called
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT ComplexCommandExecutor : public CommandExecutor
+class ComplexCommandExecutor : public CommandExecutor
 {
   public:
     ComplexCommandExecutor();

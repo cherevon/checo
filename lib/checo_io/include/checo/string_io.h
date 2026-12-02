@@ -24,15 +24,13 @@
 
 #pragma once
 
-#include "checo_io_export.h"
-
 #include <iostream>
 #include <string>
 
 namespace checo
 {
 
-CHECO_IO_EXPORT void readBinary(std::istream &inStream, std::string &data);
-CHECO_IO_EXPORT void writeBinary(std::ostream &outStream, const std::string &data);
+void readBinary(std::istream &inStream, std::string &data);
+void writeBinary(std::ostream &outStream, const std::string &data);
 
 } // namespace checo

@@ -24,8 +24,6 @@
 
 #pragma once
 
-#include "checo_qt_buttons_export.h"
-
 #include <QIcon>
 #include <QPushButton>
 #include <QStyle>
@@ -36,14 +34,13 @@ namespace checo::qt
 {
 
 /// Button that allows to set different icons for its different states
-class CHECO_QT_BUTTONS_EXPORT MultiIconButton : public QPushButton
+class MultiIconButton : public QPushButton
 {
     Q_OBJECT
 
   public:
     /// Visualization of the button
-    enum ButtonStyle
-    {
+    enum ButtonStyle {
         IconOnly,       ///< Display only icon
         TextUnderIcon,  ///< Display text under icon
         TextBesideIcon, ///< Display text beside icon
@@ -53,20 +50,14 @@ class CHECO_QT_BUTTONS_EXPORT MultiIconButton : public QPushButton
     explicit MultiIconButton(QWidget *parent = nullptr);
 
   public:
-    inline ButtonStyle buttonStyle() const
-    {
-        return mStyle;
-    }
+    inline ButtonStyle buttonStyle() const { return mStyle; }
 
     void setButtonStyle(const ButtonStyle newStyle);
 
     void clearStateIcons();
     void setStateIcon(const QStyle::StateFlag state, const QIcon &icon);
 
-    inline QMargins contentsPadding() const
-    {
-        return mContentsPadding;
-    }
+    inline QMargins contentsPadding() const { return mContentsPadding; }
 
     void setContentsPadding(const int padding);
     void setContentsPadding(const QMargins &value);

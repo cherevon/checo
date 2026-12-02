@@ -25,7 +25,6 @@
 #pragma once
 
 #include "checo/qt/command_executor.h"
-#include "checo_qt_command_executors_export.h"
 
 #include <QMouseEvent>
 
@@ -35,7 +34,7 @@ namespace checo::qt
 {
 
 /// Command which executes mouse event
-class CHECO_QT_COMMAND_EXECUTORS_EXPORT MouseCommandExecutor : public CommandExecutor
+class MouseCommandExecutor : public CommandExecutor
 {
   public:
     MouseCommandExecutor();

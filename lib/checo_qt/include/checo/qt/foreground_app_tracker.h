@@ -24,15 +24,13 @@
 
 #pragma once
 
-#include "checo_qt_export.h"
-
 #include <QObject>
 
 namespace checo::qt
 {
 
 /// Class that provides information window of which application is currently foreground
-class CHECO_QT_EXPORT ForegroundAppTracker : public QObject
+class ForegroundAppTracker : public QObject
 {
     Q_OBJECT
 

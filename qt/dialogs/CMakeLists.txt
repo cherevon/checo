@@ -32,9 +32,6 @@ add_library(${PROJECT_NAME}
 )
 add_library(checo::qt::dialogs ALIAS ${PROJECT_NAME})
 
-# Target compile settings
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
-
 # Target includes
 target_include_directories(${PROJECT_NAME}
     PUBLIC

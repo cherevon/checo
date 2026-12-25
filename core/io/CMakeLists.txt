@@ -8,9 +8,6 @@ add_library(${PROJECT_NAME}
 )
 add_library(checo::io ALIAS ${PROJECT_NAME})
 
-# Target compile settings
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
-
 # Target includes
 target_include_directories(${PROJECT_NAME} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 

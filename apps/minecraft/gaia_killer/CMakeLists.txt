@@ -4,6 +4,3 @@ project("minecraft_gaia_killer" LANGUAGES CXX)
 
 # Project target
 add_executable(${PROJECT_NAME} "main.cpp")
-
-# Target compile settings
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)

@@ -67,10 +67,8 @@ void MouseCommandExecutor::execute()
         dwData = XBUTTON2;
 
     // Execute double click
-    if (m_Event->type() == QEvent::MouseButtonDblClick)
-    {
-        for (unsigned char i = 0; i < 2; ++i)
-        {
+    if (m_Event->type() == QEvent::MouseButtonDblClick) {
+        for (unsigned char i = 0; i < 2; ++i) {
             mouse_event(actionMap.at(m_Event->button()).first, 0, 0, dwData, 0);
             mouse_event(actionMap.at(m_Event->button()).second, 0, 0, dwData, 0);
         }
@@ -78,8 +76,7 @@ void MouseCommandExecutor::execute()
     }
 
     // Execute mouse move
-    if (m_Event->type() == QEvent::MouseMove)
-    {
+    if (m_Event->type() == QEvent::MouseMove) {
         mouse_event(MOUSEEVENTF_MOVE, m_Event->pos().x(), m_Event->pos().y(), 0, 0);
         return;
     }
@@ -99,7 +96,7 @@ QByteArray MouseCommandExecutor::toByteArray() const
     QByteArray result;
 
     QDataStream resultStream(&result, QIODevice::WriteOnly);
-    resultStream << m_Event->type() << m_Event->button() << m_Event->localPos() << m_Event->globalPos();
+    resultStream << m_Event->type() << m_Event->button() << m_Event->position() << m_Event->globalPosition();
 
     return result;
 }
@@ -119,34 +116,25 @@ void MouseCommandExecutor::fromByteArray(const QByteArray &data)
 
 QString MouseCommandExecutor::toString()
 {
-    if (m_Event->type() == QEvent::MouseMove)
-    {
+    if (m_Event->type() == QEvent::MouseMove) {
         QString direction;
         const qreal dx = m_Event->position().x();
         const qreal dy = m_Event->position().y();
 
-        if (dy < 0.0)
-        {
+        if (dy < 0.0) {
             direction += QObject::tr("Up ");
-        }
-        else if (dy > 0.0)
-        {
+        } else if (dy > 0.0) {
             direction += QObject::tr("Down ");
         }
 
-        if (dx < 0.0)
-        {
+        if (dx < 0.0) {
             direction += QObject::tr("Left ");
-        }
-        else if (dx > 0.0)
-        {
+        } else if (dx > 0.0) {
             direction += QObject::tr("Right ");
         }
 
         return QObject::tr("Mouse Pointer ") + direction;
-    }
-    else
-    {
+    } else {
         return QObject::tr("Mouse");
     }
 }

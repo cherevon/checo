@@ -52,7 +52,7 @@ void keyPress(const WORD &vkCode, const std::chrono::milliseconds &handleTime)
         createKeyboardInput(vkCode, 0),
         createKeyboardInput(vkCode, KEYEVENTF_KEYUP),
     };
-    SendInput(inputs.size(), inputs.data(), sizeof(INPUT));
+    SendInput(static_cast<UINT>(inputs.size()), inputs.data(), sizeof(INPUT));
 
     // Let the operating system handle the input
     std::this_thread::sleep_for(handleTime);
